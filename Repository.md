@@ -22,3 +22,7 @@ Samples use nuget package restore functionality to retrieve their dependencies, 
 
 ## Tools
 The "tools" folder contains tools used to build Script#.
+
+# Branches
+* master branch - the branch corresponding the to latest release. This is used for any incremental bug fixes found in the current release, and small-sized or isolated feature development.
+* cc branch - the branch corresponding to work being done to modernize the Script#-generated scripts with the current compiler.
