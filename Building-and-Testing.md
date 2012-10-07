@@ -1,0 +1,1 @@
+Building and testing the script# repository is pretty straightforward. It does require Visual Studio 2012.
