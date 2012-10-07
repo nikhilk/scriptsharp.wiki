@@ -1,0 +1,1 @@
+This page outlines the set of coding guidelines, including stylistic guidelines, followed in the code within the repository. Thanks in advance for helping keep the code consistent, and making it easier to incorporate contributions and pull requests!
