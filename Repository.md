@@ -17,6 +17,7 @@ The "samples" folder contains a few samples that demonstrate some basic usage of
 * FishTank - port of the IE fish tank sample. Demonstrates use of Script# without using the AMD pattern.
 * Todo - port of the famous TodoMVC sample, using jQuery, and the AMD pattern, as well as the Script# AMD loader.
 * KOWorld - hello world sample demonstrating the use of Knockout, the AMD pattern, with the RequireJS script loader.
+* Cellar - Wine browser app built on node.js along with express, mongodb and knockout on the client.
 
 Samples use nuget package restore functionality to retrieve their dependencies, including Script# binaries that they reference.
 
