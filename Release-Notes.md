@@ -56,6 +56,9 @@ This version represents a large set of fundamental changes, to significantly imp
 * Library Changes
   * Knockout: Rename DependentObservable<T> to ComputedObservable<T>
   * jQuery: Added Unique
+* Improved tools workflow for deploying scripts from script# projects into web projects
+  * Simply use project-to-project references to have web project reference the script# project
+  * Add the ScriptSharp.Runtime nuget package to web project. This brings in ss.js and related scripts, and also enumerates project references to find script# projects, and copy over generated scripts into the web project as content items.
 * Bug Fixes
   * [git #223] Special case generation of date equality checks to make them work as expected
 
