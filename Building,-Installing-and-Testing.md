@@ -7,6 +7,8 @@ You can build the entire solution by opening up and building ScriptSharp.sln fro
 
 Additionally, when building the Release version, the ZipX project will be built, to produce the ScriptSharp.vsix in the /bin directory visual studio extension to install Script# into Visual Studio, as well as all nuget packages in the /bin/Zip/Packages directory comprising of Script# functionality.
 
+You can download a set of [pre-built binaries](http://dl.dropbox.com/u/26621494/Releases/ScriptSharp.0.8.zip) (containing the vsix, and the folder of nuget packages).
+
 ## Installing and using your private build
 First uninstall a previous build of Script# (the project and file templates) from Visual Studio through the Extension Manager in Visual Studio (Tools | Extensions and Updates menu). If you have version 0.7.5 or prior, you must uninstall Script# using Add/Remove Programs.
 
