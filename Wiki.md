@@ -13,3 +13,4 @@ If you're primarily looking for information regarding using Script#, these links
 * Issues, suggestions - <https://github.com/nikhilk/scriptsharp/issues>
 * Forum for Q&A - <http://stackoverflow.com/questions/tagged/scriptsharp>
 * Keeping up with announcements - follow [@scriptsharp](http://twitter.com/scriptsharp) and [@nikhilk](http://twitter.com/nikhilk) on twitter.
+* Latest set of pre-built binaries - [download from here](http://dl.dropbox.com/u/26621494/Releases/ScriptSharp.0.8.zip)
