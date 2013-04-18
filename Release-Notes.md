@@ -12,7 +12,7 @@ This version represents a large set of fundamental changes, to significantly imp
 * ssloader.js contains a compact script loader based on the AMD pattern (provides implementation of define and requires). It also supports declarative configuration of the loader, local storage integration for scripts, and auto/pre-loading of scripts.
 * Optimize mscorlib.js (now renamed to ss.js) in terms of size, more streamlined type system, as well as removal of all global extensions to existing script objects.
 * Support for new HTML5 APIs: indexed db, files, stylesheets
-* Support for node.js applications with core node APIs, support for CommonJS-style modules, as well as initial set of node modules (express, mongodb and neo4j)
+* Support for node.js applications with core node APIs, support for CommonJS-style modules, as well as initial set of node modules (express, mongodb, neo4j, restify and azure)
 * Script metadata API changes (mostly affects import libraries)
   * Removed ScriptNamespaceAttribute (instead the name specified in ScriptAssemblyAttribute provides the functionality of ScriptNamespace)
   * Removed ScriptQualifierAttribute (this was used to provide a distinguisher prefix for same named private types across assemblies, but within the same script namespace). No longer needed, as private types do not show up outside the script module scope.
@@ -47,7 +47,8 @@ This version represents a large set of fundamental changes, to significantly imp
   * Renamed RegularExpression with RegExp.
   * Added Script.Global representing the global object for easy access within a module
   * Added Script.Undefined
-  * Added Script.IsNaN and IsFinite
+  * Added Script.IsNaN, IsFinite, IsTruthy and IsFalsey
+  * Replaced Script.Value with Script.Or to reflect semantics better.
   * Added Script.Require (to invoke AMD require method)
   * Added DataContractAttribute/DataMemberAttribute/IgnoreDataMemberAttribute to facilitate code sharing of data model types with .net code
 * MSBuild task changes
