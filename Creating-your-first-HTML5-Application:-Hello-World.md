@@ -32,35 +32,21 @@ In this tutorial, we will get started with a new Script# HTML5 Application proje
 
 ***
 
-###  Step 3: Modify Page.cs
-
-Let's add an alert in the constructor:
-
-`Window.Alert("Hello World...");`
-
-Now, build the application and look inside the bin\Debug folder:
-
-![bindebug](https://f.cloud.github.com/assets/749084/1610065/2383c0c2-5569-11e3-9709-c037f4b4b8b5.JPG)
-
-You will notice that there's a file called Spreadsheet.js. Let's open this file and take a look at it:
-
-![spreadsheetjs](https://f.cloud.github.com/assets/749084/1610078/04e5673c-556a-11e3-8ed1-09100f5fdd08.JPG)
-
-Notice that the Window.Alert **("Hello World...")** was translated to **alert('Hello World...')**
-
-***
-
-###  Step 4: Create an HTML file
+###  Step 3: Create an HTML file
 
 Create a static HTML file called **Spreadsheet.html** and set its "Copy to Output Directory property" as "Copy Always":
 
 ![copyalways](https://f.cloud.github.com/assets/749084/1610110/ebdef040-556a-11e3-961a-06c54936468c.JPG)
 
+Add the following code in the body section to create a button with an id="sayHello":
+
+    <button id="sayHello">Say Hello!</button>
+
 ***
 
-### Step 5: Add script references
+### Step 4: Add script references
 
-Add the following script tags to the head section of Spreadsheet.html
+Let's wire up our Spreadsheet.js file along with its dependencies by adding the following script tags to the head section of Spreadsheet.html:
 
     <script src="http://requirejs.org/docs/release/2.1.9/comments/require.js"></script>
     <script src="ss.js"></script>
@@ -74,6 +60,32 @@ Add the following script tags to the head section of Spreadsheet.html
 
 ***
 
+###  Step 4: Modify Page.cs
+
+So far we have an HTML page with a button and a few Javascript files referenced in that HTML page. However, there's nothing interesting happening yet. So, let's add an event listener to the button and make it popup an alert box on click:
+
+Let's add the following code to the static constructor in Page.cs:
+
+        Document.GetElementById("sayHello").AddEventListener("click", delegate(ElementEvent @event) {
+            Window.Alert("Hello World...");
+        }, false);
+
+Now, build the application and look inside the bin\Debug folder:
+
+![bindebug](https://f.cloud.github.com/assets/749084/1610065/2383c0c2-5569-11e3-9709-c037f4b4b8b5.JPG)
+
+You will notice that there's a file called Spreadsheet.js. Let's open this file and take a look at it:
+
+![spreadsheetjs](https://f.cloud.github.com/assets/749084/1610167/c6182e26-556f-11e3-8da7-1c7fce469a06.JPG)
+
+Notice that the C# code in Page.cs was translated to:
+
+    document.getElementById('sayHello').addEventListener('click', function(eevent) {
+        alert('Hello World...');
+    }, false);
+
+***
+
 ### Step 6: Run Spreadsheet.html
 
-Build the project and double click bin\Debug\Spreadsheet.html to open it in a web browser. You should see an alert as soon as the file is loaded. If you don't see the alert, you should look at the debugger/console for any error messages. The process of debugging script# projects entails debugging the generated HTML/Javascript file in the browser.
+Double click on **bin\Debug\Spreadsheet.html** to open it in a web browser. You should see a button. When you click it, it should display an alert. If you don't see the alert, you should look at the debugger's console for errors. The process of debugging script# projects entails debugging the generated HTML/Javascript file in the browser.
