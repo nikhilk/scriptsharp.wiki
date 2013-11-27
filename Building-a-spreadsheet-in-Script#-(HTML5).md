@@ -13,17 +13,19 @@ Create a new Script# HTML5 Application project called Spreadsheet following the 
 
 ###  Step 2: Create a stylesheet
 
-Let's add a new blank stylesheet to the project and call it spreadsheet.html. In the solution explorer, select the style sheet and set the "Copy to Output Directory" is set to "Copy Always" (just like we did for spreadsheet.html). This will ensure that the updated file is copied to the bin\debug folder every time we build the project.
+Let's add a new blank stylesheet to the project and call it **spreadsheet.html**. 
+
+In the solution explorer, select the style sheet and set the "Copy to Output Directory" is set to "Copy Always" (just like we did for spreadsheet.html). This will ensure that the updated file is copied to the bin\debug folder every time we build the project.
 
 ###  Step 2: Modify spreadsheet.html
 
-Now, let's add a reference to spreadsheet.css in the html head section:
+Now, let's add a reference to **spreadsheet.css** in the html head section:
 
-`<link rel="stylesheet" type="text/css" href="spreadsheet.css"/>`
+    <link rel="stylesheet" type="text/css" href="spreadsheet.css"/>
 
 Next, let's create a div element in the body which will be used as the container for the spreadsheet:
 
-   `<div id="spreadsheet">
+    <div id="spreadsheet">
     </div>`
 
 ***
