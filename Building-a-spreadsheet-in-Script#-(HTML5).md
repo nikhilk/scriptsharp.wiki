@@ -7,7 +7,7 @@ In this tutorial, we will create a basic spreadsheet application in the Script# 
 ***
 
 ###  Step 1: Create a new *HTML5 Application* Project
-Create a new Script# HTML5 Application project called Spreadsheet following the steps 1-4 from the Hello World Application.
+Create a new Script# HTML5 Application project called Spreadsheet following the steps 1-4 from the [Hello World](https://github.com/nikhilk/scriptsharp/wiki/Creating-your-first-HTML5-Application:-Hello-World) tutorial.
 
 ***
 
