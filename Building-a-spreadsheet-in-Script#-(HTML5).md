@@ -34,11 +34,34 @@ Next, let's create a div element in the body which will be used as the container
 
 Add a private field to reference the table that will represent the spreadsheet:
 
->       private readonly TableElement _table;
+    private readonly TableElement _table;
 
 Create a public constructor and initializes this table within it:
 
->        public Sheet()
-       {
-           _table = (TableElement)Document.CreateElement("table");
-       }
+    public Sheet()
+    {
+        _table = (TableElement)Document.CreateElement("table");
+    }
+***
+
+### Step 4: Modify Page.cs
+
+First, let's add a reference to the Spreadsheet and HTML namespace:
+
+    using System.Html;
+    using Spreadsheet;
+
+In the static constructor of *Page.cs*, let's create an instance of the Sheet class and assign the table that it generates as a child of the spreadsheet div element that we created in the HTML file.
+
+    static Page()
+    {
+        Sheet sheet = new Sheet();
+        Document.GetElementById<DivElement>("spreadsheet").AppendChild(sheet.Table);
+    }
+
+This creates the following code in Javascript:
+
+    (function() {
+        var sheet = new Sheet();
+        document.getElementById('spreadsheet').appendChild(sheet.get_table());
+    })();
