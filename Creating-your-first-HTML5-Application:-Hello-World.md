@@ -38,10 +38,6 @@ Create a static HTML file called **Spreadsheet.html** and set its "Copy to Outpu
 
 ![copyalways](https://f.cloud.github.com/assets/749084/1610110/ebdef040-556a-11e3-961a-06c54936468c.JPG)
 
-Add the following code in the body section to create a button with an id="sayHello":
-
-    <button id="sayHello">Say Hello!</button>
-
 ***
 
 ### Step 4: Add script references
@@ -57,6 +53,14 @@ Let's wire up our Spreadsheet.js file along with its dependencies by adding the 
 * **ss.js** is short for ScriptSharp.js. It provides us with some utility functions so we can potentially continue to think in C#. For example, Script# allows us to use Queues, but Javascript doesn't have a concept of queues. This Queue functionality is implemented in ss.js and the API is exposed via mscorlib.
 
 * **spreadsheet.js** is the Script# compiler generated Javascript file that contains our code
+
+***
+
+###  Step 5: Modify Spreadsheet.html
+
+Add the following code in the body section to create a button with an id="sayHello":
+
+    <button id="sayHello">Say Hello!</button>
 
 ***
 
