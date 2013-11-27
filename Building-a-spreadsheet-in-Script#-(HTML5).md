@@ -34,14 +34,11 @@ Next, let's create a div element in the body which will be used as the container
 
 Add a private field to reference the table that will represent the spreadsheet:
 
-`private readonly TableElement _table;`
+>       private readonly TableElement _table;
 
 Create a public constructor and initializes this table within it:
 
-`_table = (TableElement)Document.CreateElement("table");`
-
 >        public Sheet()
-        {
-             _table = (TableElement)Document.CreateElement("table");
-        }
-
+       {
+           _table = (TableElement)Document.CreateElement("table");
+       }
