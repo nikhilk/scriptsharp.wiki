@@ -1,4 +1,4 @@
-In this tutorial, we will create a basic spreadsheet application in the Script# HTML5 Application project.
+Building large scale applications in Javascript like [Microsoft Excel](http://office.microsoft.com/en-us/excel/) can get tedious when it involves complex logic and data types. Using Script# to write such applications allows us to leverage the productivity of C#, Visual Studio IDE and related tools like ReSharper. In this tutorial, we will create a basic spreadsheet application in Script# using the HTML5 Application project.
 
 ### Prerequisites
 
@@ -13,17 +13,17 @@ Create a new Script# HTML5 Application project called Spreadsheet following the 
 
 ###  Step 2: Create a stylesheet
 
-Let's add a new blank stylesheet to the project and call it **spreadsheet.html**. 
+Add a new stylesheet to the project and call it **spreadsheet.css**. We will add styling rules for our project in this file as needed.
 
-In the solution explorer, select the style sheet and set the "Copy to Output Directory" is set to "Copy Always" (just like we did for spreadsheet.html). This will ensure that the updated file is copied to the bin\debug folder every time we build the project.
+Once you create the file, go to solution explorer and select **spreadsheet.css**. Then go the the properties window (F4) and set the option for "Copy to Output Directory" to "Copy Always" (just like we did for spreadsheet.html). This will ensure that the updated file is copied to the bin\debug folder every time we build the project.
 
 ###  Step 2: Modify spreadsheet.html
 
-Now, let's add a reference to **spreadsheet.css** in the html head section:
+Now, add a reference to **spreadsheet.css** in the html head section:
 
     <link rel="stylesheet" type="text/css" href="spreadsheet.css"/>
 
-Next, let's create a div element in the body which will be used as the container for the spreadsheet:
+Next, create a div element in the body which will be used as the container for the spreadsheet:
 
     <div id="spreadsheet">
     </div>`
@@ -46,14 +46,12 @@ Create a public constructor and initializes this table within it:
     }
 ***
 
-### Step 4: Modify Page.cs
-
-First, let's add a reference to the Spreadsheet and HTML namespace:
+### Step 4: Modify Page.cs, add a reference to the Spreadsheet project and HTML namespace:
 
     using System.Html;
     using Spreadsheet;
 
-In the static constructor of *Page.cs*, let's create an instance of the Sheet class and assign the table that it generates as a child of the spreadsheet div element that we created in the HTML file.
+In the static constructor of *Page.cs*, create an instance of the Sheet class and assign the table that it generates as a child of the spreadsheet div element that we created in the HTML file.
 
     static Page()
     {
@@ -61,9 +59,11 @@ In the static constructor of *Page.cs*, let's create an instance of the Sheet cl
         Document.GetElementById<DivElement>("spreadsheet").AppendChild(sheet.Table);
     }
 
-This creates the following code in Javascript:
+Here's what that is translated into in Javascript:
 
     (function() {
         var sheet = new Sheet();
         document.getElementById('spreadsheet').appendChild(sheet.get_table());
     })();
+
+Going forward, feel free to checkout the generated javascript code in spreadsheet.js. It is a fantastic way to learn more about Javascript if you're only familiar with C#.
