@@ -99,15 +99,7 @@ Next, go to the **bin\debug** folder and run the application by double clicking 
 
 ### Step 6: Creating column headers
 
-Add a method called **RenderColumnHeaders()** and call it in the **Sheet()** constructor:
-
-    public Sheet()
-    {
-        // Create a Table Element in memory
-        _table = (TableElement)Document.CreateElement("table");
-        
-        RenderColumnHeaders();
-    }
+Add a method called **RenderColumnHeaders()**:
 
     // Render Column Headers
     private void RenderColumnHeaders()
@@ -131,5 +123,15 @@ Add a method called **RenderColumnHeaders()** and call it in the **Sheet()** con
             // Set the value of the cell toe the letter corresponding to the ASCII index
             cell.TextContent = string.FromCharCode(i);
         }
+    }
+
+Call the above method in the **Sheet()** constructor:
+
+    public Sheet()
+    {
+        // Create a Table Element in memory
+        _table = (TableElement)Document.CreateElement("table");
+        
+        RenderColumnHeaders();
     }
 
