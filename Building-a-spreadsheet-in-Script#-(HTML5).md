@@ -13,13 +13,13 @@ Create a new Script# HTML5 Application project called Spreadsheet following the 
 
 ###  Step 2: Create a stylesheet
 
-Add a new stylesheet to the project and call it **spreadsheet.css**. We will add styling rules for our project in this file as needed.
+Add a new stylesheet to the project and call it **spreadsheet.css**. We will add styling rules for our project in this file as needed. 
 
 Once you create the file, go to solution explorer and select **spreadsheet.css**. Then go the the properties window (F4) and set the option for "Copy to Output Directory" to "Copy Always" (just like we did for spreadsheet.html). This will ensure that the updated file is copied to the bin\debug folder every time we build the project.
 
 ###  Step 2: Modify spreadsheet.html
 
-Now, add a reference to **spreadsheet.css** in the html head section:
+Now, add a reference to **spreadsheet.css** in the html's head section:
 
     <link rel="stylesheet" type="text/css" href="spreadsheet.css"/>
 
@@ -28,6 +28,7 @@ Next, create a div element in the body which will be used as the container for t
     <div id="spreadsheet">
     </div>`
 
+We're done with modifying the html file for the rest of the tutorial. All our logic to generate and control the spreadsheet will be written in Script#.
 ***
 
 ###  Step 3: Create a new Script class called Sheet.cs
@@ -59,11 +60,12 @@ In the static constructor of *Page.cs*, create an instance of the Sheet class an
         Document.GetElementById<DivElement>("spreadsheet").AppendChild(sheet.Table);
     }
 
-Here's what that is translated into in Javascript:
+FYI, here's what that code is translated into in Javascript:
 
     (function() {
         var sheet = new Sheet();
         document.getElementById('spreadsheet').appendChild(sheet.get_table());
     })();
 
-Going forward, feel free to checkout the generated javascript code in spreadsheet.js. It is a fantastic way to learn more about Javascript if you're only familiar with C#.
+Feel free to checkout the generated javascript code in spreadsheet.js as we proceed. It's a fantastic way to brush up on Javascript if you need to. We're now done modifying Page.cs for the rest of the tutorial. The rest of our logic will be placed in **sheet.cs** and style related changes in **spreadsheet.css**. Let's go to the bin\debug folder and run our application by double clicking **spreadsheet.html** and look at the debugger console to ensure there are no errors. If everything is good so far, let's proceed with the fun stuff!!
+
