@@ -99,24 +99,36 @@ Next, go to the **bin\debug** folder and run the application by double clicking 
 
 ### Step 6: Creating column headers
 
-Add a method called **CreateColumns()** and call it in the **Sheet()** constructor:
+Add a method called **RenderColumnHeaders()** and call it in the **Sheet()** constructor:
 
     public Sheet()
     {
+        // Create a Table Element in memory
         _table = (TableElement)Document.CreateElement("table");
-        CreateColumns();
+        
+        RenderColumnHeaders();
     }
 
-    private void CreateColumns()
+    // Render Column Headers
+    private void RenderColumnHeaders()
     {
+        // Create an instance of a table row element in memory
         TableRowElement header = _table.InsertRow();
+
+        // Add a cell to the header row
         header.InsertCell(0);
 
-        // Create Column Headers
+        // Create 26 Column Headers and name them with the letters of the English Alphabets
+        // Iterating through the ASCII indexes for A-Z
         for (int i = 65; i < 91; i++)
         {
+            // Create a cell element in the header row starting at index 1 
             TableCellElement cell = header.InsertCell(i - 64);
+
+            // Set the cell id to the letter corresponding to the ASCII index
             cell.ID = string.FromCharCode(i);
+
+            // Set the value of the cell toe the letter corresponding to the ASCII index
             cell.TextContent = string.FromCharCode(i);
         }
     }
