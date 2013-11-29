@@ -455,7 +455,7 @@ Finally, in **AttachEvents(InputElement element)**, add the following events:
 
 ***
 
-### The learning continues...
+### The End
 You have now learned to build an HTML5 Application in Script#. Please don't hesitate to ask questions on StackOverflow or post to the Script# issue tracker with suggestions for improving the tutorial or new tutorials.
 
 As mentioned earlier, the source code for this tutorial is available in the [scriptsharp-spreadsheet](https://github.com/theoutlander/scriptsharp-spreadsheet) repository. You are encouraged to extend the spreadsheet and share your updates back into the repo.
