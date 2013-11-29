@@ -1,8 +1,10 @@
 Building large scale applications in Javascript like [Microsoft Excel](http://office.microsoft.com/en-us/excel/) can get tedious when it involves complex logic and data types. Using Script# to write such applications allows us to leverage the productivity of C#, Visual Studio IDE and related tools like ReSharper. In this tutorial, we will create a basic spreadsheet application in the Script# HTML5 Application project.
 
-### Prerequisites
+### Prerequisites and notes
 
 * [Hello World](https://github.com/nikhilk/scriptsharp/wiki/Creating-your-first-HTML5-Application:-Hello-World)
+
+* The source code for this tutorial is available in the [scriptsharp-spreadsheet](https://github.com/theoutlander/scriptsharp-spreadsheet) repository. You are encouraged to extend the spreadsheet and share your updates back into the repo.
 
 ***
 
@@ -349,24 +351,24 @@ In the **AttachEvents(InputElement input)** method, let's create a blur and focu
         }
     }, false);
 
-Now, we have a functional spreadsheet that allows us to enter formulas like "=D9+E11+8" including referencing other cells.
+Now, we have a functional spreadsheet that allows us to enter formulas like **"=D9+E11+8"** including referencing other cells.
 
 ***
 
 ### Step 10: Additional events to improve the user experience
 
-In this section, we will add a few more events to make our spreadsheet more user friendly. 
+In this section, we will add a few more events to make our spreadsheet a bit more user friendly. By now you should be familiar with how all this has come together so we'll zip through this section.
 
 Let's add events to highlight the row and column for the selected cells by dynamically attaching a class called "selected" that we created earlier at the bottom of **spreadsheet.css**. Before we can do that, we need to create a couple of helper methods which will allow us to get a reference to the row and column of an element:
 
-Get reference to column header:
+**Get reference to column header:**
 
     private TableCellElement GetColumnHeader(Element element)
     {
         return Document.GetElementById<TableCellElement>(element.ID.Substring(0, 1));
     }
 
-Get reference to row header:
+**Get reference to row header:**
 
     private TableRowElement GetRowHeader(Element element)
     {
@@ -385,10 +387,9 @@ Get reference to row header:
     GetRowHeader(@event.SrcElement).ClassList.Add("selected");
     GetColumnHeader(@event.SrcElement).ClassList.Add("selected");
 
+Next, **add keyboard events that allow us to press escape to cancel an edit, enter to process a formula or arrow keys to navigate through the spreadsheet. Before creating those events, we'll also add a helper method that will allow jumping to a neighboring cell by specifying the distance:
 
-Next, we can add a few keyboard events to hit escape to cancel an edit, enter to process the formula and arrow keys to navigate through the spreadsheet. Before creating those events, we'll also add a helper method that will allow jumping to a neighboring cell by specifying the distance:
-
-        /// <summary>
+    /// <summary>
     /// This method allows us to specify a cell and set focus to one of its neighboring cells
     /// </summary>
     /// <param name="id">Text Input Element id for the source cell</param>
@@ -408,7 +409,7 @@ Next, we can add a few keyboard events to hit escape to cancel an edit, enter to
 
 Finally, in **AttachEvents(InputElement element)**, add the following events:
 
-Event that processes a cell on pressing enter and moves to the bottom cell:
+**Event that processes a cell on pressing enter and moves to the bottom cell:**
 
     input.AddEventListener("keypress", delegate(ElementEvent @event)
     {
@@ -421,7 +422,7 @@ Event that processes a cell on pressing enter and moves to the bottom cell:
         }
     }, false);
 
-Event that processes arrow keys to navigate through the spreadsheet as well as the escape key to cancel an edit that's in progress:
+**Event that processes arrow keys to navigate through the spreadsheet as well as the escape key to cancel an edit that's in progress:**
 
     input.AddEventListener("keydown", delegate(ElementEvent @event)
     {
@@ -451,3 +452,10 @@ Event that processes arrow keys to navigate through the spreadsheet as well as t
             @event.PreventDefault();
         }
     }, true);
+
+***
+
+### The learning continues...
+You have now learned to build an HTML5 Application in Script#. Please don't hesitate to ask questions on StackOverflow or post to the Script# issue tracker with suggestions for improving the tutorial or new tutorials.
+
+As mentioned earlier, the source code for this tutorial is available in the [scriptsharp-spreadsheet](https://github.com/theoutlander/scriptsharp-spreadsheet) repository. You are encouraged to extend the spreadsheet and share your updates back into the repo.
