@@ -172,8 +172,8 @@ Let's create a function called called **RenderRows(int rowCount)** that will gen
             // Create cells for each column in the spreadsheet from A to Z
             for (int cellIndex = 65; cellIndex < 91; cellIndex++)
             {
-                // Insert cells at the corresponding column index
-                cell = row.InsertCell(cellIndex - 65);
+                // Insert cells at the corresponding column index (starting from column 1)
+                cell = row.InsertCell(cellIndex - 64);
 
                 // Create a text input element inside the cell
                 InputElement input = (InputElement)Document.CreateElement("input");
@@ -187,3 +187,92 @@ Let's create a function called called **RenderRows(int rowCount)** that will gen
             }
         }
     }
+
+After you build and reload the page in the browser, you will see something like this:
+
+![table](https://f.cloud.github.com/assets/749084/1643192/65325954-58b9-11e3-9b64-994f44e4af52.JPG)
+
+This is now starting to look like a spreadsheet, but let's make it a little prettier before we proceed any further.
+
+***
+
+### Step 7: Prettifying the spreadsheet
+
+In this section we will add several CSS elements to **spreadsheet.css** to make our output look more like a spreadsheet than a table.
+
+Let's constrain the spreadsheet div to the width of the page with horizontal and vertical scrollbars as needed and create a border around it:
+
+    #spreadsheet {
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid darkgray;
+        width: 100%;
+    }
+
+Collapse the border between table elements into a single border:
+
+    table {
+        border-collapse: collapse;
+    }
+
+Compress the border between columns by removing all the padding and margin between columns and change the border style:
+
+    td {
+        border: 1px solid lightgray;
+        padding: 0;
+        margin: 0;
+    }
+
+Add styling to the row and column headers:
+
+   tr:first-child td, td:first-child {
+        background-color: whitesmoke;
+        text-align: center;
+        border-color: darkgray;
+        padding: 1px 3px;
+    }
+
+Add hover effects to the row and column:
+
+    tr:first-child td:hover, td:first-child:hover {
+        background-color: lightgray;
+        color: darkgreen;
+        border-bottom: 3px solid darkgreen;
+        cursor: pointer;
+    }
+
+Add text input styling along with focus and hover effects:
+
+    input {
+        text-align: right;
+        border: none;
+        height: 22px;
+        width: 80px;
+        font-size: 14px;
+    }
+
+    input:hover {
+        border: solid;
+        border-width: 2px;
+        border-color: darkgreen;
+        cursor: default;
+    }
+
+    input:focus {
+        text-align: left;
+        border: solid;
+        border-color: darkgreen;
+        border-width: 2px;
+        outline: none;
+    }
+
+Finally, add a class that we will use later in Script# to dynamically attach to a selected cell:
+
+    .selected {
+        background-color: lightgray !important;
+        color: darkgreen;
+        border-bottom: 3px solid darkgreen !important;
+    }
+
+Now, you've got something that's looking quite polished. Build and reload the page to see something like:
+
