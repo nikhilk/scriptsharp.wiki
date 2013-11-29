@@ -50,7 +50,7 @@ Let's wire up our Spreadsheet.js file along with its dependencies by adding the 
 
 * **require.js** is an Javascript File and Module Loader that will allow us to load modules defined using the AMD pattern.
 
-* **ss.js** is short for ScriptSharp.js. It provides us with some utility functions so we can potentially continue to think in C#. For example, Script# allows us to use Queues, but Javascript doesn't have a concept of queues. This Queue functionality is implemented in ss.js and the API is exposed via mscorlib.
+* **ss.js** is short for ScriptSharp.js. It provides us with some utility functions and types so we can program just like we normally would in C#.
 
 * **spreadsheet.js** is the Script# compiler generated Javascript file that contains our code
 
