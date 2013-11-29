@@ -99,16 +99,18 @@ Next, go to the **bin\debug** folder and run the application by double clicking 
 
 ### Step 6: Creating column headers
 
-Add a method called **RenderColumnHeaders()**:
+Add a method called **RenderColumnHeaders()**. In there we will create a row for column headers and add cells for each column with titles that are alphabets from A-Z. The first column will be blank as it will be the column that also holds the row headers.
 
     // Render Column Headers
     private void RenderColumnHeaders()
     {
-        // Create an instance of a table row element in memory
+        // Create a row for the column headers
         TableRowElement header = _table.InsertRow();
+        header.ID = "headerRow";
 
-        // Add a cell to the header row
-        header.InsertCell(0);
+        // Create a cell for the first column where we will also add row headers
+        TableCellElement blankCell = header.InsertCell(0);
+        blankCell.ID = "blankCell";
 
         // Create 26 Column Headers and name them with the letters of the English Alphabets
         // Iterating through the ASCII indexes for A-Z
@@ -135,3 +137,53 @@ Call the above method in the **Sheet()** constructor:
         RenderColumnHeaders();
     }
 
+Build the project and load the spreadsheet.html file. You should see something like this::
+
+![columnheaders](https://f.cloud.github.com/assets/749084/1642984/f279ce98-58ad-11e3-9f21-0795317a0b7e.JPG)
+
+This doesn't look like much, but we have created the columns for our spreadsheet  . If you look in the debugger elements, you will see something like this:
+
+![headerrowsourcewithborder](https://f.cloud.github.com/assets/749084/1642981/ce8b4e94-58ad-11e3-9a43-1cd22520bbf8.jpg)
+
+***
+
+### Step 6: Creating rows
+
+Let's create a function called called **RenderRows(int rowCount)** that will generate rows including row headers, cells per column and a text input element per cell :
+
+    /// <summary>
+    /// Create rows in the spreadsheet
+    /// </summary>
+    /// <param name="rowCount">Number of rows to create</param>
+    private void RenderRows(int rowCount)
+    {
+        // We're iterating from row index 1 because we want the title of the rows 
+        // to be equal to the index. In addition, row 0 is the column header row
+        for (int rowIndex = 1; rowIndex <= rowCount; rowIndex++)
+        {
+            // Create a new row in the table
+            TableRowElement row = _table.InsertRow(rowIndex);
+
+            // Create a row header cell and set its id and value to the row index
+            TableCellElement cell = row.InsertCell(0);
+            cell.ID = rowIndex.ToString();
+            cell.TextContent = rowIndex.ToString();
+
+            // Create cells for each column in the spreadsheet from A to Z
+            for (int cellIndex = 65; cellIndex < 91; cellIndex++)
+            {
+                // Insert cells at the corresponding column index
+                cell = row.InsertCell(cellIndex - 65);
+
+                // Create a text input element inside the cell
+                InputElement input = (InputElement)Document.CreateElement("input");
+                input.Type = "text";
+
+                // Set the ID of the element to the Column Letter and Row Number like A1, B1, etc.
+                input.ID = string.FromCharCode(cellIndex - 1) + rowIndex;
+
+                // Add the input element as a child of the cell
+                cell.AppendChild(input);
+            }
+        }
+    }
