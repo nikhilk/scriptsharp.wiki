@@ -355,9 +355,9 @@ Now, we have a functional spreadsheet that allows us to enter formulas like "=D9
 
 ### Step 10: Additional events to improve the user experience
 
-In this section, we will add a few more events to make our spreadsheet more user friendly.
+In this section, we will add a few more events to make our spreadsheet more user friendly. 
 
-Let's start by highlighting the row and column for the selected cell. Before we can do that, we need to create a couple of helper methods which will allow us to get a reference to the row and column of an element:
+Let's add events to highlight the row and column for the selected cells by dynamically attaching a class called "selected" that we created earlier at the bottom of **spreadsheet.css**. Before we can do that, we need to create a couple of helper methods which will allow us to get a reference to the row and column of an element:
 
 Get reference to column header:
 
@@ -373,16 +373,81 @@ Get reference to row header:
         return Document.GetElementById<TableRowElement>(element.ID.Substring(1));
     }
 
-Add the following calls to:
-
-**OnBlur:**
+**Modify the blur event to include:**
 
     // Dynamically remove class="selected" on the row and column of the element that lost focus
     GetRowHeader(@event.SrcElement).ClassList.Remove("selected");
     GetColumnHeader(@event.SrcElement).ClassList.Remove("selected");
 
-**OnFocus:**
+**Modify the focus event to include:**
 
     // Dynamically add class="selected" on the row and column of the element that received focus
     GetRowHeader(@event.SrcElement).ClassList.Add("selected");
     GetColumnHeader(@event.SrcElement).ClassList.Add("selected");
+
+
+Next, we can add a few keyboard events to hit escape to cancel an edit, enter to process the formula and arrow keys to navigate through the spreadsheet. Before creating those events, we'll also add a helper method that will allow jumping to a neighboring cell by specifying the distance:
+
+        /// <summary>
+    /// This method allows us to specify a cell and set focus to one of its neighboring cells
+    /// </summary>
+    /// <param name="id">Text Input Element id for the source cell</param>
+    /// <param name="horizontal">Direction to move horizontally. Negative value moves left.</param>
+    /// <param name="vertical">Direction to move vertically. Negative value moves up.</param>
+    private void SetFocusFromCellTo(string id, int horizontal, int vertical)
+    {
+        int row = int.Parse(id.Substring(1));
+        string column = id.Substring(0, 1);
+
+        InputElement element = Document.GetElementById<InputElement>(string.Format("{0}{1}", string.FromCharCode(column.CharCodeAt(0) + horizontal), row + vertical));
+        if (element != null)
+        {
+            element.Focus();
+        }
+    }
+
+Finally, in **AttachEvents(InputElement element)**, add the following events:
+
+Event that processes a cell on pressing enter and moves to the bottom cell:
+
+    input.AddEventListener("keypress", delegate(ElementEvent @event)
+    {
+        if (@event.KeyCode == 13) // Enter Key
+        {
+            input.Blur();
+
+            SetFocusFromCellTo(@event.SrcElement.ID, 0, 1);
+            @event.PreventDefault();
+        }
+    }, false);
+
+Event that processes arrow keys to navigate through the spreadsheet as well as the escape key to cancel an edit that's in progress:
+
+    input.AddEventListener("keydown", delegate(ElementEvent @event)
+    {
+        if (@event.KeyCode == 27) //Escape
+        {
+            input.Value = "";
+            input.Blur();
+        }
+        else if (@event.KeyCode == 38) // up arrow
+        {
+            SetFocusFromCellTo(@event.SrcElement.ID, 0, -1);
+            @event.PreventDefault();
+        }
+        else if (@event.KeyCode == 40) // down arrow
+        {
+            SetFocusFromCellTo(@event.SrcElement.ID, 0, 1);
+            @event.PreventDefault();
+        }
+        else if (@event.KeyCode == 37) // left arrow
+        {
+            SetFocusFromCellTo(@event.SrcElement.ID, -1, 0);
+            @event.PreventDefault();
+        }
+        else if (@event.KeyCode == 39) // right arrow
+        {
+            SetFocusFromCellTo(@event.SrcElement.ID, 1, 0);
+            @event.PreventDefault();
+        }
+    }, true);
