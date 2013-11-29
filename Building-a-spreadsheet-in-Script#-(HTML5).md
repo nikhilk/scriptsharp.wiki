@@ -147,7 +147,7 @@ This doesn't look like much, but we have created the columns for our spreadsheet
 
 ***
 
-### Step 6: Creating rows
+### Step 7: Creating rows
 
 Let's create a function called called **RenderRows(int rowCount)** that will generate rows including row headers, cells per column and a text input element per cell :
 
@@ -196,7 +196,7 @@ This is now starting to look like a spreadsheet, but let's make it a little pret
 
 ***
 
-### Step 7: Prettifying the spreadsheet
+### Step 8: Prettifying the table
 
 In this section we will add several CSS elements to **spreadsheet.css** to make our output look more like a spreadsheet than a table.
 
@@ -266,7 +266,7 @@ Add text input styling along with focus and hover effects:
         outline: none;
     }
 
-Finally, add a class that we will use later in Script# to dynamically attach to a selected cell:
+Finally, add a class that we will use later in Script# to dynamically attach to a selected cell's row and column headers:
 
     .selected {
         background-color: lightgray !important;
@@ -274,5 +274,53 @@ Finally, add a class that we will use later in Script# to dynamically attach to 
         border-bottom: 3px solid darkgreen !important;
     }
 
-Now, you've got something that's looking quite polished. Build and reload the page to see something like:
+Now, we've polished our table to look more like a spreadsheet. Build and reload the page to see something like this:
 
+![spreadsheet](https://f.cloud.github.com/assets/749084/1643259/31f4effc-58be-11e3-9ee8-19c4a11ef925.JPG)
+
+***
+
+### Step 9: Processing an addition operation
+
+Let's add a method called **ProcessCell(Element element)** which will analyze the input text and store it as a formula as well as display the result.
+
+    /// <summary>
+    /// Process the text entered in a text input element.
+    /// Extract a formula and store it as part of the element.
+    /// Process the formula and display the result in the text element.
+    /// </summary>
+    /// <param name="input">Input element of a cell to process</param>
+    private void ProcessCell(InputElement input)
+    {
+        // Ensure that there's a value in the input element that is a formula involving another cell 
+        if (input.Value.Length > 4 && input.Value.StartsWith("="))
+        {
+            // Set the input value as a data-formula attribute on the text input element
+            input.SetAttribute("data-formula", input.Value);
+
+            // For this tutorial, we will split the formula on the "+" operation only
+            string[] items = input.Value.Substring(1).Split("+");
+
+            Number result = 0;
+
+            // Traverse through each item in the equation
+            foreach (string item in items)
+            {
+                // If the item is not a number, it is assumed to be a formula
+                if (Number.IsNaN((Number)(object)item))
+                {
+                    // Get a reference to the cell, parse its value and then add it to our result
+                    result += Number.Parse(((InputElement)Document.GetElementById(item)).Value);
+                }
+                else
+                {
+                    result += Number.Parse(item);
+                }
+            }
+
+            // Replace the input's formula with the result. We've stored a reference to the formula as part of its data-formula attribute 
+            input.Value = result.ToString();
+        }
+    }
+
+Before we can introduce the ability to process an addition operation involving other cells, we need to create a couple of helper methods that give us a reference to the 
