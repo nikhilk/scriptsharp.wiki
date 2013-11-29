@@ -180,7 +180,7 @@ Let's create a function called called **RenderRows(int rowCount)** that will gen
                 input.Type = "text";
 
                 // Set the ID of the element to the Column Letter and Row Number like A1, B1, etc.
-                input.ID = string.FromCharCode(cellIndex - 1) + rowIndex;
+                input.ID = string.FromCharCode(cellIndex) + rowIndex;
 
                 // Add the input element as a child of the cell
                 cell.AppendChild(input);
@@ -280,7 +280,7 @@ Now, we've polished our table to look more like a spreadsheet. Build and reload 
 
 ***
 
-### Step 9: Processing an addition operation
+### Step 9: Processing an (addition) equation
 
 Let's add a method called **ProcessCell(Element element)** which will analyze the input text and store it as a formula as well as display the result.
 
@@ -323,4 +323,66 @@ Let's add a method called **ProcessCell(Element element)** which will analyze th
         }
     }
 
-Before we can introduce the ability to process an addition operation involving other cells, we need to create a couple of helper methods that give us a reference to the 
+Let's create a method called **AttachEvents(InputElement input)** and call it from the **RenderRows(int rowCount)** method after we create the TextInput Element and attach it to the cell.
+
+Add the following code in **RenderRows(int rowCount)** after the **cell.AppendChild(input)** call:
+
+    // Create and attach spreadsheet events to this input element
+    AttachEvents(input);
+
+In the **AttachEvents(InputElement input)** method, let's create a blur and focus event:
+
+    // OnBlur, call ProcessCell with the element that lost focus
+    input.AddEventListener("blur", delegate(ElementEvent @event)
+    {
+        ProcessCell((InputElement)@event.SrcElement);
+    }, false);
+
+    // OnFocus, get the data-formula attribute value for the element 
+    // and display it so the user can modify it if needed
+    input.AddEventListener("focus", delegate(ElementEvent @event)
+    {
+        object formula = @event.SrcElement.GetAttribute("data-formula");
+        if (formula != null && formula.ToString().Length > 1)
+        {
+            input.Value = formula.ToString();
+        }
+    }, false);
+
+Now, we have a functional spreadsheet that allows us to enter formulas like "=D9+E11+8" including referencing other cells.
+
+***
+
+### Step 10: Additional events to improve the user experience
+
+In this section, we will add a few more events to make our spreadsheet more user friendly.
+
+Let's start by highlighting the row and column for the selected cell. Before we can do that, we need to create a couple of helper methods which will allow us to get a reference to the row and column of an element:
+
+Get reference to column header:
+
+    private TableCellElement GetColumnHeader(Element element)
+    {
+        return Document.GetElementById<TableCellElement>(element.ID.Substring(0, 1));
+    }
+
+Get reference to row header:
+
+    private TableRowElement GetRowHeader(Element element)
+    {
+        return Document.GetElementById<TableRowElement>(element.ID.Substring(1));
+    }
+
+Add the following calls to:
+
+**OnBlur:**
+
+    // Dynamically remove class="selected" on the row and column of the element that lost focus
+    GetRowHeader(@event.SrcElement).ClassList.Remove("selected");
+    GetColumnHeader(@event.SrcElement).ClassList.Remove("selected");
+
+**OnFocus:**
+
+    // Dynamically add class="selected" on the row and column of the element that received focus
+    GetRowHeader(@event.SrcElement).ClassList.Add("selected");
+    GetColumnHeader(@event.SrcElement).ClassList.Add("selected");
