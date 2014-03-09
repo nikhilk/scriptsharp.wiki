@@ -227,7 +227,7 @@ Compress the border between columns by removing all the padding and margin betwe
 
 Add styling to the row and column headers:
 
-   tr:first-child td, td:first-child {
+    tr:first-child td, td:first-child {
         background-color: whitesmoke;
         text-align: center;
         border-color: darkgray;
