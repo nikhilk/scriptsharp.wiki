@@ -124,7 +124,7 @@ Add a method called **RenderColumnHeaders()**. In there we will create a row for
             // Set the cell id to the letter corresponding to the ASCII index
             cell.ID = string.FromCharCode(i);
 
-            // Set the value of the cell toe the letter corresponding to the ASCII index
+            // Set the value of the cell to the letter corresponding to the ASCII index
             cell.TextContent = string.FromCharCode(i);
         }
     }
