@@ -130,14 +130,15 @@ Add a method called **RenderColumnHeaders()**. In there we will create a row for
     }
 
 Call the above method in the **Sheet()** constructor:
+<pre>
+public Sheet()
+{
+    // Create a Table Element in memory
+    _table = (TableElement)Document.CreateElement("table");
 
-    public Sheet()
-    {
-        // Create a Table Element in memory
-        _table = (TableElement)Document.CreateElement("table");
-        
-        RenderColumnHeaders();
-    }
+    <b>RenderColumnHeaders();</b>
+}
+</pre>
 
 Build the project and load the spreadsheet.html file. You should see something like this::
 
@@ -189,6 +190,18 @@ Let's create a function called called **RenderRows(int rowCount)** that will gen
             }
         }
     }
+
+Call the above method in the **Sheet()** constructor:
+<pre>
+public Sheet()
+{
+    // Create a Table Element in memory
+    _table = (TableElement)Document.CreateElement("table");
+
+    RenderColumnHeaders();
+    <b>RenderRows(20);</b>
+}
+</pre>
 
 After you build and reload the page in the browser, you will see something like this:
 
