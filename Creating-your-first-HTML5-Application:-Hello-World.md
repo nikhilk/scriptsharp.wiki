@@ -64,7 +64,7 @@ Add the following code in the body section to create a button with an id="sayHel
 
 ***
 
-###  Step 4: Modify Page.cs
+###  Step 6: Modify Page.cs
 
 So far we have an HTML page with a button and a few Javascript files referenced in that HTML page. However, there's nothing interesting happening yet. So, let's add an event listener to the button and make it popup an alert box on click:
 
@@ -90,6 +90,6 @@ Notice that the C# code in Page.cs was translated to:
 
 ***
 
-### Step 6: Run Spreadsheet.html
+### Step 7: Run Spreadsheet.html
 
 Double click on **bin\Debug\Spreadsheet.html** to open it in a web browser. You should see a button. When you click it, it should display an alert. If you don't see the alert, you should look at the debugger's console for errors. The process of debugging script# projects entails debugging the generated HTML/Javascript file in the browser.
